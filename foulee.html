@@ -623,6 +623,32 @@ body.lock{overflow:hidden}
 .rbchip{display:inline-flex;align-items:center;gap:6px}.rbchip i{width:9px;height:9px;border-radius:50%;background:#FF3B1F;opacity:.2;flex:none}
 .rbcurve{width:100%;max-width:340px;height:auto;margin-top:10px;display:block}.rbst{fill:color-mix(in srgb,var(--ink) 6%,transparent)}.rbtx{font-size:10px;fill:var(--muted);font-family:var(--f-ui)}
 @media (max-width:760px){#rbCanvas{height:380px}.rbgrid{grid-template-columns:minmax(0,1fr)}}
+.rfpick{margin-top:12px;padding:16px;border-radius:var(--r-s);background:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--lift)}
+.wk{position:fixed;inset:0;z-index:96;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wkin{max-width:760px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(30px + env(safe-area-inset-bottom,0px))}
+.wkhead{display:flex;align-items:center;gap:14px}.wkhead>div:first-child{flex:1;min-width:0}.wkname{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wktot{text-align:right}.wktot b{display:block;font-size:20px;font-weight:600}
+.wkprog{height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin:12px 0 16px;overflow:hidden}.wkprog span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.wkconfirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border-radius:var(--r-s);background:var(--peach);margin-bottom:14px;font-size:14px}
+.wkbody{background:var(--surface);border-radius:var(--r);padding:20px;box-shadow:var(--card-sh)}
+.wkh{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px}
+.wklist{margin:14px 0 18px;padding-left:20px;display:grid;gap:8px}.wklist li{display:flex;flex-direction:column}
+.wkbig{font-size:16px;padding:13px 26px}
+.wkgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.wkfig{background:var(--sunk);border-radius:var(--r-s);padding:10px}.wkfig svg{width:100%;height:auto;display:block}
+.wkchrono b{display:block;font-size:46px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.wktarget{margin:10px 0}.wktarget b{display:block;font-size:17px}
+.wkrest{font-weight:600;margin-top:6px;min-height:1.3em}.wkrest.go{color:var(--good)}
+.wkact{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;margin-top:18px}
+.wkform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.wkform label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}.wkform .full{grid-column:1/-1}
+.wksum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}.wksum>div{background:var(--sunk);border-radius:var(--r-s);padding:12px}.wksum b{display:block;font-size:22px;font-weight:600}
+.wkai{margin-top:14px;padding:14px;border-radius:var(--r-s);background:linear-gradient(135deg,var(--accent-soft),var(--sunk))}
+@media (max-width:640px){.wkgrid{grid-template-columns:minmax(0,1fr)}.wkform{grid-template-columns:repeat(2,minmax(0,1fr))}.wksum{grid-template-columns:repeat(2,minmax(0,1fr))}.wkchrono b{font-size:40px}.wkbody{padding:16px}.wkact .wkbig{flex:1}}
+.wkact .btn{white-space:normal;text-align:center;justify-content:center}
+@media (max-width:640px){.wkact{position:sticky;bottom:0;margin:18px -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:.5px solid var(--line);border-radius:0 0 var(--r) var(--r)}}
+.aibox{margin-top:16px;padding:16px;border-radius:var(--r-s);background:linear-gradient(135deg,var(--accent-soft),var(--sunk))}
+.aifacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;margin-bottom:12px}.aifacts>div{display:flex;flex-direction:column;gap:2px}.aifacts b{font-size:13.5px;font-weight:600}
+.aitext{font-size:14px;line-height:1.55}
 .more{display:flex;justify-content:center;margin-top:10px}.more:empty{display:none}
 .secsep{padding:14px 2px 0;border-top:.5px solid var(--line);margin-top:6px}
 .wchip.once{box-shadow:inset 0 0 0 1px var(--lift);background:transparent;border-style:dashed}
@@ -1437,7 +1463,8 @@ APP.renderStrava=function(){
   const be=(perf.best_efforts||[]);
   html+=`<div class="g2" style="margin-top:14px">`+(zTot?`<div><h3 style="margin-bottom:6px">Temps par zone FC${HB("shrz")}</h3>${zT.map((v,j)=>`<div class="zrow" style="grid-template-columns:90px 1fr 70px"><span>${zn[j]} <span class="muted num" style="font-size:10.5px">${j===0?"≤130":j===4?"≥195":(HRZ[j-1]+1)+"–"+HRZ[j]}</span></span><div class="track"><span style="width:${(v/zTot*100).toFixed(1)}%;background:var(--z${[1,2,3,5,6][j]})"></span></div><span class="num" style="text-align:right">${nf(v/zTot*100,0)} % <span class="muted" style="font-size:10.5px">${dur(v)}</span></span></div>`).join("")}<p class="muted small" style="margin-top:6px">Zones FC de ton profil Strava.</p></div>`:`<div class="muted small">Pas de fréquence cardiaque sur cette activité.</div>`)
     +(be.length?`<div><h3 style="margin-bottom:6px">Meilleurs efforts dans la séance</h3><div class="chips">${be.map(b=>`<span class="pill line" style="font-size:12px">${esc(b.display_text||b.name)} · <b class="num">${durHMS(b.value)}</b></span>`).join("")}</div></div>`:`<div></div>`)+`</div>`;
-  el.innerHTML=html;
+  html+=`<div id="sAiBox" class="aibox"></div>`;
+  el.innerHTML=html;if(typeof aiCurveRender==="function")aiCurveRender(a,D);
   /* recommandations issues du détail */
   const run=a.t==="R",cls=st.cls,steady=["Footing","Sortie longue"].includes(cls);
   if(run&&drift!=null&&steady&&a.s>=2700){if(drift>5)extra.push(["warn","Dérive cardiaque",`+${nf(drift,1)} % : ton cœur a dû travailler de plus en plus pour la même vitesse. Au-delà de 5 %, l'endurance aérobie limite. Plus de sorties longues lentes la feront baisser.`]);else extra.push(["good","Dérive maîtrisée",`${nf(drift,1)} % sur la séance : ta base aérobie tient à cette allure et sur cette durée.`])}
@@ -1968,11 +1995,11 @@ function renderRenfo(){
   const ti=di(TODAY),mon=ti-((new Date(START+ti*864e5).getUTCDay()+6)%7);
   $("#rfWeek").innerHTML=DAYS.map((d,k)=>{const i=mon+k,ds=dsOf(i),plan=PROG.sessions.filter(s=>s.date?s.date===ds:s.day===k),done=A.filter(a=>a.ds===ds);
     return`<div class="wd${i===ti?" today":""}"><div class="wdh"><b>${d.slice(0,3)}</b><span class="muted small">${fd(ds)}</span></div>
-    ${plan.map(s=>`<button class="wchip plan${s.date?" once":""}${s.id===RF_ACTIVE&&RF_OPEN?" on":""}" type="button" data-sess="${s.id}" title="${s.date?"Séance ponctuelle":"Chaque "+d.toLowerCase()}">${esc(s.name)}</button>`).join("")}
+    ${plan.map(s=>`<button class="wchip plan${s.date?" once":""}${s.id===RF_PICK||(s.id===RF_ACTIVE&&RF_OPEN)?" on":""}" type="button" data-sess="${s.id}" title="${s.date?"Séance ponctuelle":"Chaque "+d.toLowerCase()}">${esc(s.name)}</button>`).join("")}
     ${done.map(a=>`<a class="wchip done" href="#s-${a.slug}" style="--c:${TCOL[a.t]||"var(--other)"}">${esc(a.name)}</a>`).join("")}
     <button class="wadd" type="button" data-wadd="${k}" data-ds="${ds}" aria-label="Nouvelle séance le ${d.toLowerCase()} ${fd(ds)}">＋</button></div>`}).join("");
   const unpl=PROG.sessions.filter(s=>s.day==null&&!s.date),past=PROG.sessions.filter(s=>s.date&&(di(s.date)<mon||di(s.date)>mon+6));
-  $("#rfWeekX").innerHTML=(RF_NEW?`<div class="rfnew"><b>Nouvelle séance · ${RF_NEW.k!=null?DAYS[RF_NEW.k].toLowerCase()+" "+fd(RF_NEW.ds):"sans jour fixe"}</b>
+  $("#rfWeekX").innerHTML=(RF_PICK?rfPickCard():"")+(RF_NEW?`<div class="rfnew"><b>Nouvelle séance · ${RF_NEW.k!=null?DAYS[RF_NEW.k].toLowerCase()+" "+fd(RF_NEW.ds):"sans jour fixe"}</b>
       <label class="small muted" for="rfn-name">Nom<input id="rfn-name" type="text" placeholder="Renfo jambes" value=""></label>
       <label class="small muted" for="rfn-tpl">Contenu<select id="rfn-tpl"><option value="">Séance vide (j'ajoute les exercices)</option>${TEMPLATES.map((t,j)=>`<option value="${j}">Modèle : ${t[0]}</option>`).join("")}</select></label>
       ${RF_NEW.k!=null?`<label class="chk"><input type="checkbox" id="rfn-rec" checked> Créer une récurrence chaque semaine (tous les ${DAYS[RF_NEW.k].toLowerCase()}s)</label>`:""}
@@ -2079,12 +2106,16 @@ const rfRoot=$("#v-renfo");
 rfRoot.addEventListener("click",e=>{
   const t=e.target;let b;
   if(b=t.closest("[data-add]")){rfAdd(b.dataset.add);return}
-  if(b=t.closest("[data-sess]")){const same=RF_OPEN&&RF_ACTIVE===b.dataset.sess&&b.classList.contains("wchip");rfSetActive(b.dataset.sess);RF_CONFIRM=null;RF_OPEN=!same;renderRenfo();if(RF_OPEN&&!b.closest("#rfEditor"))$("#rfEditor").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b=t.closest("[data-rfedit]")){rfSetActive(b.dataset.rfedit);RF_OPEN=true;RF_PICK=null;RF_CONFIRM=null;renderRenfo();$("#rfEditor").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b=t.closest("[data-rfrun]")){wkOpen(b.dataset.rfrun);return}
+  if(t.closest("[data-rfpickclose]")){RF_PICK=null;renderRenfo();return}
+  if(b=t.closest("[data-sess]")){if(b.closest("#rfEditor")){rfSetActive(b.dataset.sess);RF_CONFIRM=null;RF_OPEN=true;renderRenfo();return}
+    RF_PICK=RF_PICK===b.dataset.sess?null:b.dataset.sess;RF_NEW=null;renderRenfo();if(RF_PICK){const c=$("#rfWeekX .rfpick");c&&c.scrollIntoView({behavior:"smooth",block:"nearest"})}return}
   if(b=t.closest("[data-wadd]")){RF_NEW={k:+b.dataset.wadd,ds:b.dataset.ds};renderRenfo();const n=$("#rfn-name");n&&n.focus();return}
   if(t.closest("#rfnCancel")){RF_NEW=null;renderRenfo();return}
   if(t.closest("#rfnGo")){const nm=$("#rfn-name").value.trim(),tp=$("#rfn-tpl").value,rec=$("#rfn-rec")?$("#rfn-rec").checked:false;const items=tp!==""?TEMPLATES[+tp][1].map(exByName).filter(Boolean).map(x=>rfItem(x.id)):[];
     const ns=rfNewSession(nm||(tp!==""?TEMPLATES[+tp][0]:null),RF_NEW.k!=null&&rec?RF_NEW.k:null,items);if(RF_NEW.k!=null&&!rec){ns.date=RF_NEW.ds;rfSave()}RF_NEW=null;RF_OPEN=true;renderRenfo();$("#rfEditor").scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(t.closest("#rfClose")){RF_OPEN=false;renderRenfo();$("#rfWeek").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(t.closest("#rfClose")){RF_OPEN=false;RF_PICK=null;renderRenfo();$("#rfWeek").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(b=t.closest("[data-tpl]")){const tp=TEMPLATES[+b.dataset.tpl],items=tp[1].map(exByName).filter(Boolean).map(x=>rfItem(x.id));const s=rfSess();if(s&&!s.items.length){s.items=items;if(/^Séance \d+$/.test(s.name))s.name=tp[0];rfSave()}else rfNewSession(tp[0],null,items);renderRenfo();return}
   if(b=t.closest("[data-cours]")){RF_COURS=+b.dataset.cours;rfRenderCours();return}
   if(t.closest("#rfMore")){RF_LIMIT+=60;rfRenderLib();return}
@@ -2904,6 +2935,7 @@ document.addEventListener("click",async e=>{let b;
     try{out.textContent=await aiAsk("Fais-moi le point de mes enseignements : ce qui va bien, les 2 priorités à changer, et pourquoi. 10 phrases maximum, sans liste à rallonge.")}catch(err){out.textContent=err.message}b.disabled=false}
 });
 const INS_HELP={
+saicurve:["Analyse IA de la courbe",`<p>L'IA lit la courbe de la séance (fréquence cardiaque, allure et altitude, un point toutes les 20 à 60 s) et les mesures calculées par l'appli, puis commente deux choses :</p><p><b>L'échauffement</b> : si ta FC monte progressivement ou d'un coup, et si tu pars plus vite que le reste de la séance. Une montée trop brutale fatigue tôt et fausse la suite.</p><p><b>La dérive cardiaque</b> : si ton cœur bat de plus en plus vite à allure égale. Elle tient compte du relief, puisqu'une montée fait normalement grimper la FC.</p><p>L'analyse est faite une fois par séance puis conservée. « Relancer » en demande une nouvelle. C'est un avis automatique : il peut se tromper, surtout si le capteur cardio a décroché.</p>`],
 rbody:["Le corps en course",`<p>Un coureur modélisé en 3D qui reproduit un cycle de foulée complet : attaque du pied, amorti, poussée, envol, retour de la jambe.</p><p><b>Les couleurs</b> : plus un muscle est rouge, plus il travaille à cet instant. Les courbes d'activation reprennent les grandes tendances des mesures électromyographiques (EMG) publiées sur la course à allure modérée. Ce sont des profils moyens : selon ta vitesse, ta pose de pied et ta fatigue, les intensités changent, mais l'ordre et les moments restent les mêmes.</p><p><b>Utilisation</b> : touche un muscle pour voir son rôle et sa courbe d'activation sur la foulée (zone grisée = appui). « Ralenti » et la barre de défilement permettent de décomposer le mouvement. En mode « Libre », fais glisser pour tourner autour du coureur.</p><p>Le bouton « Voir les exercices » filtre la bibliothèque sur ce muscle.</p>`],
 wx:["Météo du jour",`<p>Les conditions actuelles et les prochaines heures à l'endroit choisi. Les données viennent des modèles de Météo-France (AROME, maille de 1,5 à 2,5 km, recalculé chaque heure, et ARPEGE au-delà), servis gratuitement par Open-Meteo.</p><p>La carte se met à jour seule toutes les 10 minutes quand l'appli est ouverte, et dès que tu y reviens. Le bouton ↻ force une mise à jour.</p><p><b>Meilleur créneau</b> : l'heure de jour, d'ici ce soir, où la température ressentie est la plus proche de 12 °C, sans pluie et avec le moins de vent. C'est la plage où l'on court le plus vite pour le même effort.</p><p>Le lieu reste enregistré sur cet appareil uniquement.</p>`],
 ins:["Enseignements",`<p>Ici, l'appli croise tes données (séances, journal, ressenti, météo, détail Strava) pour repérer ce qui se répète chez toi : est-ce que le sommeil change tes sorties, si tes douleurs suivent tes pics de charge, si ton endurance progresse…</p><p>Chaque carte donne le constat avec tes chiffres, le mécanisme physiologique derrière, et quoi faire.</p><p><b>Solide</b> : assez de données pour s'y fier. <b>Indice</b> : tendance à confirmer. Ce sont des corrélations : elles orientent, elles ne prouvent pas une cause.</p>`],
@@ -3163,6 +3195,141 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-rbex]")){rfF.m=b.dataset.rbex;RF_LIB_ALL=true;RF_LIMIT=60;document.querySelectorAll("#rfMus .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.mus===rfF.m)));rfRenderLib();$("#rfList").closest(".card").scrollIntoView({behavior:"smooth",block:"start"});return}
 });
 document.addEventListener("input",e=>{if(e.target.id!=="rbScrub")return;RB.run=false;const p=$("#rbPlay");if(p)p.textContent="▶ Lecture";RB.t=(+e.target.value)/1000;rbFrame()});
+
+/* ---------- IA : appel générique ---------- */
+async function aiRaw(sys,prompt){const ai=HOST.ai||{},mode=aiMode();if(mode==="off")throw new Error("IA non configurée (Réglages › Intelligence artificielle).");
+  if(mode==="cf"){let j;try{j=await worker("/ai",{provider:"cf",model:ai.model||"",system:sys,prompt})}catch(e){throw new Error(e&&e.message||"Le Worker n'a pas répondu.")}return j.text||""}
+  const r=await fetch(ai.url.replace(/\/$/,"")+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:ai.model,stream:false,messages:[{role:"system",content:sys},{role:"user",content:prompt}]})});
+  if(!r.ok)throw new Error("Le serveur IA a répondu "+r.status);const j=await r.json();return(j.message&&j.message.content)||j.response||""}
+const aiTxt=t=>esc(String(t||"").trim()).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#{1,4}\s*(.+)$/gm,"<b>$1</b>").replace(/^\s*[-*•]\s+/gm,"• ").replace(/\n/g,"<br>");
+
+/* ---------- renfo : historique des séances faites ---------- */
+let RFH=lsGet("foulee.rfhist.v1",[]);
+function rfhAttach(db){db.collection("rfhist").onSnapshot(s=>{RFH=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>String(b.start).localeCompare(String(a.start)));if(location.hash==="#renfo")renderRenfo()},()=>{})}
+async function rfhSave(o){if(DB)await DB.doc("rfhist/"+o.id).set(o);else{RFH=[o].concat(RFH.filter(x=>x.id!==o.id));lsSet("foulee.rfhist.v1",RFH)}}
+const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+
+/* carte de la séance choisie dans « Ta semaine » */
+var RF_PICK=null;
+function rfPickCard(){const s=PROG.sessions.find(x=>x.id===RF_PICK);if(!s)return"";
+  const sets=sum(s.items.map(it=>+it.sets||0)),durS=sum(s.items.map(it=>(+it.sets||0)*(40+(+it.rest||0)))),mc=rfMusCount(s);
+  const last=RFH.find(h=>h.sess===s.id);
+  return`<div class="rfpick"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div style="min-width:0"><span class="lab">${s.date?"Le "+fdY(s.date):s.day!=null?"Chaque "+DAYS[s.day].toLowerCase():"Non planifiée"}</span><h3 style="font-size:19px;margin-top:2px">${esc(s.name)}</h3>
+    <p class="muted small" style="margin-top:2px">${s.items.length} exercice(s) · ${sets} séries · ≈ ${Math.round(durS/60)} min${last?` · dernière fois le ${fd(last.start.slice(0,10))} (${mmss(last.dur)})`:""}</p></div><button class="chip" type="button" data-rfpickclose="1" aria-label="Fermer">✕</button></div>
+  ${Object.keys(mc).length?`<div class="chips" style="margin-top:8px">${Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([m])=>`<span class="pill line">${MUS[m]}</span>`).join("")}</div>`:""}
+  <div class="row" style="margin-top:12px;gap:8px"><button class="btn ghost" type="button" data-rfedit="${s.id}">Modifier les exercices inclus</button><button class="btn acc" type="button" data-rfrun="${s.id}"${s.items.length?"":" disabled title=\"Ajoute d'abord des exercices\""}>▶ Lancer la séance</button></div></div>`}
+
+/* ---------- lecteur de séance ---------- */
+const WK={on:false};
+const wkEl=document.createElement("div");wkEl.className="wk";wkEl.id="wk";wkEl.hidden=true;wkEl.setAttribute("role","dialog");wkEl.setAttribute("aria-modal","true");wkEl.setAttribute("aria-label","Séance de renfo en cours");document.body.appendChild(wkEl);
+let wkTimer=null,wkLock=null;
+async function wkWake(on){try{if(on&&navigator.wakeLock&&!wkLock){wkLock=await navigator.wakeLock.request("screen");wkLock.addEventListener("release",()=>{wkLock=null})}if(!on&&wkLock){await wkLock.release();wkLock=null}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(WK.on&&WK.phase!=="done"&&document.visibilityState==="visible")wkWake(true)});
+function wkOpen(id){const s=PROG.sessions.find(x=>x.id===id);if(!s||!s.items.length)return;
+  Object.assign(WK,{on:true,sess:s,i:0,phase:"intro",t0:null,exT0:null,rest:null,quit:false,ai:null,aiErr:null,saved:false,
+    log:s.items.map(it=>{const x=EX[it.ex]||{n:it.ex,m:[],c:"F"};return{ex:it.ex,n:x.n,m:x.m,target:{sets:it.sets,reps:it.reps,load:it.load,rest:it.rest},done:null,sec:0}})});
+  wkEl.hidden=false;document.body.classList.add("lock");coachClose();wkRender();clearInterval(wkTimer);wkTimer=setInterval(wkTick,250)}
+function wkClose(){WK.on=false;wkEl.hidden=true;document.body.classList.remove("lock");clearInterval(wkTimer);cancelAnimationFrame(exAnimRAF);wkWake(false);renderRenfo()}
+function wkTick(){if(!WK.on)return;const now=Date.now();
+  const tt=$("#wkTotal");if(tt&&WK.t0)tt.textContent=mmss((now-WK.t0)/1000);
+  const te=$("#wkExT");if(te&&WK.exT0)te.textContent=mmss((now-WK.exT0)/1000);
+  const r=$("#wkRest");if(r&&WK.rest){const left=Math.ceil((WK.rest-now)/1000);if(left<=0){WK.rest=null;r.textContent="Repos terminé : série suivante !";r.classList.add("go");try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}else r.textContent="Repos : "+mmss(left)}}
+function wkHead(){const n=WK.log.length,k=WK.phase==="done"?n:WK.i;
+  return`<div class="wkhead"><div style="min-width:0"><span class="lab">Séance en cours</span><b class="wkname">${esc(WK.sess.name)}</b></div><div class="wktot"><span class="lab">Total</span><b class="num" id="wkTotal">${WK.t0?mmss((Date.now()-WK.t0)/1000):"0:00"}</b></div>
+  ${WK.phase==="done"?`<button class="btn ghost sm" type="button" id="wkClose">Fermer</button>`:`<button class="btn ghost sm" type="button" id="wkQuit">Quitter</button>`}</div>
+  <div class="wkprog"><span style="width:${k/n*100}%"></span></div>
+  ${WK.quit?`<div class="wkconfirm"><span>Quitter la séance ? Ce qui a été fait ${WK.log.some(l=>l.done)?"sera enregistré":"ne sera pas enregistré"}.</span><button class="btn sm" type="button" id="wkQuitYes">Quitter</button><button class="btn ghost sm" type="button" id="wkQuitNo">Continuer</button></div>`:""}`}
+function wkTarget(t){return`${esc(t.sets||"–")} × ${esc(t.reps||"–")}${t.load?" · "+esc(t.load):""}${t.rest?" · repos "+esc(t.rest)+" s":""}`}
+function wkRender(){
+  cancelAnimationFrame(exAnimRAF);let h=wkHead();const L=WK.log,cur=L[WK.i];
+  if(WK.phase==="intro"){
+    h+=`<div class="wkbody"><h2 class="wkh">Prêt ?</h2><p class="muted">${L.length} exercices à enchaîner. Pour chacun : le mouvement s'affiche, un chrono démarre, tu appuies sur « Terminé », tu notes ce que tu as vraiment fait, puis « Suivant ».</p>
+    <ol class="wklist">${L.map(l=>`<li><b>${esc(l.n)}</b><span class="muted small">${wkTarget(l.target)}</span></li>`).join("")}</ol>
+    <button class="btn acc wkbig" type="button" id="wkGo">▶ Commencer</button></div>`}
+  else if(WK.phase==="exo"){const x=EX[cur.ex],c=x?(CUES[famOf(x)]||CUES.squat):null;
+    h+=`<div class="wkbody"><span class="lab">Exercice ${WK.i+1} / ${L.length}</span><h2 class="wkh">${esc(cur.n)}</h2>
+    <div class="chips" style="margin:6px 0 10px">${cur.m.map(m=>`<span class="pill acc">${MUS[m]}</span>`).join("")}</div>
+    <div class="wkgrid"><div class="wkfig"><svg viewBox="0 -20 200 175" role="img" aria-label="Mouvement à réaliser : ${esc(cur.n)}"></svg></div>
+    <div><div class="wkchrono"><span class="lab">Chrono de l'exercice</span><b class="num" id="wkExT">0:00</b></div>
+    <div class="wktarget"><span class="lab">Objectif</span><b>${wkTarget(cur.target)}</b></div>
+    ${cur.target.rest?`<button class="btn ghost sm" type="button" id="wkRestBtn">Série faite : lancer le repos (${esc(cur.target.rest)} s)</button><p class="wkrest" id="wkRest" aria-live="polite"></p>`:""}
+    ${c?`<ul class="cues" style="margin-top:8px">${c[0].map(t=>`<li>${t}</li>`).join("")}</ul>`:""}</div></div>
+    <div class="wkact"><button class="btn ghost" type="button" id="wkSkip">Passer</button><button class="btn acc wkbig" type="button" id="wkDone">✓ Terminé</button></div></div>`}
+  else if(WK.phase==="log"){const d=cur.done||{sets:cur.target.sets,reps:cur.target.reps,load:cur.target.load,note:""};
+    h+=`<div class="wkbody"><span class="lab">Exercice ${WK.i+1} / ${L.length} · ${mmss(cur.sec)}</span><h2 class="wkh">${esc(cur.n)}</h2><p class="muted small">Note ce que tu as réellement fait. Prévu : ${wkTarget(cur.target)}.</p>
+    <div class="wkform"><label>Séries faites<input id="wkSets" inputmode="numeric" value="${esc(d.sets??"")}"></label><label>Répétitions (par série)<input id="wkReps" value="${esc(d.reps??"")}"></label><label>Charge<input id="wkLoad" value="${esc(d.load??"")}" placeholder="ex. 20 kg, PdC"></label><label class="full">Remarque<input id="wkNote" value="${esc(d.note||"")}" placeholder="facile, dur, douleur…"></label></div>
+    <div class="wkact"><button class="btn ghost" type="button" id="wkBack">← Revenir</button><button class="btn acc wkbig" type="button" id="wkNext">${WK.i<L.length-1?"Suivant →":"Terminer la séance"}</button></div></div>`}
+  else{const done=L.filter(l=>l.done),tot=WK.end-WK.t0,vol=sum(done.map(l=>{const s=parseFloat(l.done.sets)||0,r=parseFloat(l.done.reps)||0,k=parseFloat(String(l.done.load).replace(",","."))||0;return s*r*k})),sets=sum(done.map(l=>parseFloat(l.done.sets)||0));
+    h+=`<div class="wkbody"><h2 class="wkh">Séance terminée</h2>
+    <div class="wksum"><div><span class="lab">Durée</span><b class="num">${mmss(tot/1000)}</b></div><div><span class="lab">Exercices</span><b class="num">${done.length} / ${L.length}</b></div><div><span class="lab">Séries</span><b class="num">${sets}</b></div><div><span class="lab">Volume</span><b class="num">${vol?nf(vol,0)+" kg":"–"}</b></div></div>
+    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>Exercice</th><th class="n">Temps</th><th>Prévu</th><th>Réalisé</th></tr></thead><tbody>${L.map(l=>`<tr><td><b>${esc(l.n)}</b>${l.done&&l.done.note?`<br><span class="muted small">${esc(l.done.note)}</span>`:""}</td><td class="n">${l.done?mmss(l.sec):"–"}</td><td class="small muted">${wkTarget(Object.assign({},l.target,{rest:""}))}</td><td class="small">${l.done?`${esc(l.done.sets||"–")} × ${esc(l.done.reps||"–")}${l.done.load?" · "+esc(l.done.load):""}`:`<span class="muted">passé</span>`}</td></tr>`).join("")}</tbody></table></div>
+    <div class="wkai"><div class="row" style="justify-content:space-between"><b>Ce que t'apporte cette séance</b>${aiOn()&&!WK.ai&&!WK.aiBusy?`<button class="btn ghost sm" type="button" id="wkAi">Demander à l'IA</button>`:""}</div>
+    <div class="small" style="margin-top:6px">${WK.aiBusy?"L'IA analyse ta séance…":WK.ai?aiTxt(WK.ai):WK.aiErr?esc(WK.aiErr):aiOn()?"":"Active l'IA dans Réglages › Intelligence artificielle pour obtenir un bilan de la séance."}</div></div>
+    <p class="muted small" style="margin-top:10px">${WK.saved?"Séance enregistrée dans ton historique.":"Enregistrement…"}</p>
+    <div class="wkact">${done.some(l=>l.done.load&&l.done.load!==l.target.load)?`<button class="btn ghost" type="button" id="wkLoads">Reporter les charges réalisées dans le programme</button>`:""}<button class="btn wkbig" type="button" id="wkClose2">Fermer</button></div></div>`}
+  const ph=WK.phase+WK.i;if(WK._ph!==ph){WK._ph=ph;wkEl.scrollTop=0}
+  wkEl.innerHTML=`<div class="wkin">${h}</div>`;
+  if(WK.phase==="exo"){const x=EX[cur.ex];const svg=wkEl.querySelector(".wkfig svg");if(x&&svg)exAnimate(svg,x)}
+  wkTick();
+}
+async function wkFinish(){WK.phase="done";WK.end=Date.now();wkWake(false);wkRender();
+  const o={id:"h"+WK.t0.toString(36),sess:WK.sess.id,name:WK.sess.name,start:new Date(WK.t0).toISOString(),dur:Math.round((WK.end-WK.t0)/1000),
+    items:WK.log.map(l=>({ex:l.ex,n:l.n,target:l.target,done:l.done,sec:Math.round(l.sec)}))};
+  try{await rfhSave(o);WK.saved=true;WK.rec=o}catch(e){WK.saved=false}wkRender();
+  if(aiOn())wkAi()}
+async function wkAi(){WK.aiBusy=true;WK.aiErr=null;wkRender();
+  const L=WK.log,ctx=APP.ctx,ti=di(TODAY);const near=ctx?ctx.A.filter(a=>a.t==="R"&&Math.abs(a.i-ti)<=3).map(a=>`${a.ds} ${a.name} ${nf(a.km,1)} km`).join(" ; "):"";
+  const nxt=NEXT&&NEXT.date>=TODAY?`Prochaine course : ${NEXT.name} le ${NEXT.date}.`:"";
+  const sys="Tu es un préparateur physique spécialisé en course à pied. Réponds en français, en 5 à 8 phrases courtes, sans titre. Explique l'intérêt de cette séance de renforcement pour un coureur (muscles travaillés, effet sur la foulée et la prévention des blessures), commente ce qui a été réalisé par rapport au prévu, et donne un conseil concret pour la prochaine fois (progression de charge, récupération, placement par rapport aux séances de course). N'invente aucun chiffre.";
+  const p=`Séance : ${WK.sess.name}, durée ${mmss((WK.end-WK.t0)/1000)}.\nExercices :\n${L.map(l=>`- ${l.n} (${l.m.map(m=>MUS[m]).join(", ")}) : prévu ${l.target.sets}×${l.target.reps}${l.target.load?" à "+l.target.load:""}, réalisé ${l.done?`${l.done.sets}×${l.done.reps}${l.done.load?" à "+l.done.load:""}${l.done.note?" ("+l.done.note+")":""} en ${mmss(l.sec)}`:"passé"}`).join("\n")}\nCourses à ±3 jours : ${near||"aucune"}. ${nxt} Objectif du coureur : 10 km sous 40 min.`;
+  try{WK.ai=await aiRaw(sys,p);if(WK.rec&&DB){WK.rec.ai=WK.ai;DB.doc("rfhist/"+WK.rec.id).set(WK.rec).catch(()=>{})}}catch(e){WK.aiErr=e.message}
+  WK.aiBusy=false;if(WK.on)wkRender()}
+wkEl.addEventListener("click",e=>{const t=e.target;const L=WK.log;
+  if(t.closest("#wkGo")){WK.t0=Date.now();WK.phase="exo";WK.exT0=Date.now();wkWake(true);wkRender();return}
+  if(t.closest("#wkQuit")){WK.quit=true;wkRender();return}
+  if(t.closest("#wkQuitNo")){WK.quit=false;wkRender();return}
+  if(t.closest("#wkQuitYes")){WK.quit=false;if(WK.t0&&L.some(l=>l.done)){wkFinish()}else wkClose();return}
+  if(t.closest("#wkClose")||t.closest("#wkClose2")){wkClose();return}
+  if(t.closest("#wkRestBtn")){WK.rest=Date.now()+(+L[WK.i].target.rest||60)*1000;const r=$("#wkRest");if(r)r.classList.remove("go");wkTick();return}
+  if(t.closest("#wkDone")){L[WK.i].sec+=(Date.now()-WK.exT0)/1000;WK.rest=null;WK.phase="log";wkRender();const f=$("#wkReps");f&&f.focus({preventScroll:true});return}
+  if(t.closest("#wkSkip")){L[WK.i].sec=0;L[WK.i].done=null;WK.rest=null;if(WK.i<L.length-1){WK.i++;WK.exT0=Date.now();wkRender()}else wkFinish();return}
+  if(t.closest("#wkBack")){WK.phase="exo";WK.exT0=Date.now();wkRender();return}
+  if(t.closest("#wkNext")){L[WK.i].done={sets:$("#wkSets").value.trim(),reps:$("#wkReps").value.trim(),load:$("#wkLoad").value.trim(),note:$("#wkNote").value.trim()};
+    if(WK.i<L.length-1){WK.i++;WK.phase="exo";WK.exT0=Date.now();wkRender()}else wkFinish();return}
+  if(t.closest("#wkAi")){wkAi();return}
+  if(t.closest("#wkLoads")){const s=PROG.sessions.find(x=>x.id===WK.sess.id);if(s){L.forEach((l,k)=>{const it=s.items[k];if(it&&l.done&&l.done.load&&it.ex===l.ex)it.load=l.done.load});rfSave()}t.closest("#wkLoads").outerHTML=`<span class="pill good">Charges reportées dans le programme</span>`;return}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WK.on&&WK.phase!=="done"){WK.quit=true;wkRender()}});
+
+/* ---------- analyse IA de la courbe FC / allure / altitude ---------- */
+const AIC={},AICL={};
+function curveStats(D){const S=D.streams||{},hs=S.heart_rate||[],ts=S.time||[],vs=S.velocity_smooth||[],ds=S.distance||[],al=S.altitude||[];
+  if(hs.length<20||ts.length!==hs.length)return null;const T=ts[ts.length-1]||0,n=hs.length;
+  const avgIn=(a,b,arr)=>{const v=[];for(let j=0;j<n;j++)if(ts[j]>=a&&ts[j]<b&&arr[j]>0)v.push(arr[j]);return v.length?mean(v):null};
+  const hrMed=median(hs.filter(h=>h>0)),wu=Math.min(600,T*.2);
+  let tReach=null;for(let j=0;j<n;j++)if(hs[j]>=hrMed*.95){tReach=ts[j];break}
+  const hr1=avgIn(0,60,hs),hrWU=avgIn(wu-60,wu,hs),vWU=avgIn(30,wu,vs),vRest=avgIn(wu,T,vs);
+  let gain=0;for(let j=1;j<al.length;j++){const d=al[j]-al[j-1];if(d>0)gain+=d}
+  let drift=null;{const idx=[];for(let j=0;j<n;j++)if(ts[j]>T*.1&&vs[j]>1.5&&hs[j]>80)idx.push(j);if(idx.length>10){const mid=T*.1+T*.45,h1=idx.filter(j=>ts[j]<mid),h2=idx.filter(j=>ts[j]>=mid);const ef=g=>mean(g.map(j=>vs[j]))/mean(g.map(j=>hs[j]));if(h1.length&&h2.length)drift=(ef(h1)-ef(h2))/ef(h1)*100}}
+  /* série réduite pour l'IA : un point par ~T/60 s */
+  const step=Math.max(20,Math.round(T/60)),rows=[];let next=0;for(let j=0;j<n;j++)if(ts[j]>=next){next=ts[j]+step;rows.push(`${mmss(ts[j])};${ds[j]!=null?(ds[j]/1000).toFixed(2):""};${vs[j]>.5?pace(1000/vs[j]):"-"};${hs[j]||"-"};${al[j]!=null?Math.round(al[j]):"-"}`)}
+  return{T,hrMed,tReach,hr1,hrWU,vWU,vRest,gain,drift,rows,step}}
+function aiCurveRender(a,D){const box=$("#sAiBox");if(!box)return;if(a.t!=="R"){box.remove();return}const st=curveStats(D);
+  const head=`<div class="hd" style="margin-bottom:8px"><h3>Analyse IA : FC, allure et dénivelé${HB("saicurve")}</h3>${AIC[a.slug]?`<button class="btn ghost sm" type="button" data-aicurve="${a.slug}" data-force="1">Relancer</button>`:""}</div>`;
+  if(!st){box.innerHTML=head+`<p class="muted small">Pas de fréquence cardiaque enregistrée sur cette séance : analyse impossible.</p>`;return}
+  const facts=[["Montée en FC",st.tReach!=null?`95 % de ta FC médiane atteints en ${mmss(st.tReach)}`:"–"],["Échauffement",st.vWU&&st.vRest?`allure ${pace(1000/st.vWU)}/km sur les ${Math.round(Math.min(600,st.T*.2)/60)} premières min, puis ${pace(1000/st.vRest)}/km`:"–"],["Dérive cardiaque",st.drift!=null?(st.drift>0?"+":"")+nf(st.drift,1)+" %":"–"],["Dénivelé positif",nf(st.gain,0)+" m"]];
+  const c=AIC[a.slug],l=AICL[a.slug];
+  box.innerHTML=head+`<div class="aifacts">${facts.map(f=>`<div><span class="lab">${f[0]}</span><b>${f[1]}</b></div>`).join("")}</div>
+  <div class="aitext">${l==="busy"?`<span class="sync spin"></span> L'IA lit la courbe…`:c?aiTxt(c.text)+`<p class="muted small" style="margin-top:6px">Analyse générée le ${fd(c.at.slice(0,10))}${c.model?" · "+esc(String(c.model).replace("@cf/","")):""}. À prendre comme un avis : l'IA peut se tromper.</p>`:l&&l.err?`<span style="color:var(--bad)">${esc(l.err)}</span> <button class="lnkbtn" type="button" data-aicurve="${a.slug}" data-force="1">Réessayer</button>`:aiOn()?`<button class="btn sm" type="button" data-aicurve="${a.slug}">Analyser la courbe</button>`:`<span class="muted">Active l'IA dans Réglages › Intelligence artificielle pour obtenir l'analyse.</span>`}</div>`;
+  if(!c&&!l&&aiOn()){if(DB&&!AICL[a.slug+":db"]){AICL[a.slug+":db"]=1;DB.doc("aicurve/"+a.slug).get().then(s=>{if(s.exists){AIC[a.slug]=JSON.parse(JSON.stringify(s.data()));if(APP.curDetail&&APP.curDetail.a.slug===a.slug)aiCurveRender(a,D)}else aiCurveRun(a,D)}).catch(()=>aiCurveRun(a,D))}else if(!DB)aiCurveRun(a,D)}}
+async function aiCurveRun(a,D){if(AICL[a.slug]==="busy")return;const st=curveStats(D);if(!st)return;AICL[a.slug]="busy";if(APP.curDetail&&APP.curDetail.a.slug===a.slug)aiCurveRender(a,D);
+  const perf=D.perf||{};const cls=APP.curDetail&&APP.curDetail.cls||"";
+  const sys="Tu es un entraîneur de course à pied. Tu analyses la courbe d'une séance : fréquence cardiaque comparée à l'allure et à l'altitude. Réponds en français, en 6 à 10 phrases courtes, sans titre, en deux parties : 1) l'échauffement (vitesse de montée de la FC, départ trop rapide ou progressif) ; 2) la dérive cardiaque (FC qui monte à allure constante, en tenant compte des montées et descentes, qui font varier la FC normalement). Termine par un conseil concret. N'invente aucun chiffre : utilise uniquement les données fournies. Zones FC du coureur : Z1 < 130, Z2 130-162, Z3 162-178, Z4 178-194, Z5 > 194 bpm.";
+  const p=`Séance : ${a.name} (${a.ds}), type ${cls}, ${nf(a.km,2)} km en ${mmss(a.s)}, allure moyenne ${pace(a.s/a.km)}/km${a.tmp!=null?", "+nf(a.tmp,0)+" °C":""}.\nFC moyenne ${perf.average_heartrate?Math.round(perf.average_heartrate):"?"}, max ${perf.max_heartrate||"?"}, médiane ${Math.round(st.hrMed)} bpm.\nMesures calculées : FC moyenne de la 1re minute ${st.hr1?Math.round(st.hr1):"?"} bpm, FC en fin d'échauffement ${st.hrWU?Math.round(st.hrWU):"?"} bpm, 95 % de la FC médiane atteints à ${st.tReach!=null?mmss(st.tReach):"?"}, dérive cardiaque ${st.drift!=null?nf(st.drift,1)+" %":"non calculable"} (rapport vitesse/FC entre 1re et 2e moitié, hors 10 % initiaux), dénivelé positif ${Math.round(st.gain)} m.${a.note?"\nNote du coureur : "+a.note:""}\nCourbe (un point toutes les ${st.step} s ; temps;km;allure;FC;altitude) :\n${st.rows.join("\n")}`;
+  try{const text=await aiRaw(sys,p);const o={text,at:new Date().toISOString(),model:(HOST.ai&&HOST.ai.model)||""};AIC[a.slug]=o;delete AICL[a.slug];if(DB)DB.doc("aicurve/"+a.slug).set(o).catch(()=>{})}
+  catch(e){AICL[a.slug]={err:e.message||"Analyse impossible."}}
+  if(APP.curDetail&&APP.curDetail.a.slug===a.slug)aiCurveRender(a,DETAILS[a.slug]||D)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-aicurve]");if(!b||!APP.curDetail)return;const a=APP.curDetail.a,D=DETAILS[a.slug];if(!D)return;if(b.dataset.force){delete AIC[a.slug];delete AICL[a.slug]}aiCurveRun(a,D)});
 
 /* ---------- navigation mobile, coach en bulle ---------- */
 function sheetClose(){const sh=$("#moreSheet");if(!sh)return;sh.classList.remove("open");sh.setAttribute("aria-hidden","true");if(!document.body.classList.contains("coach-open"))$("#scrim").classList.remove("on")}
@@ -3445,7 +3612,7 @@ async function importBackup(file){
 }
 async function exportAll(){
   const out={app:"Foulée",version:1,exported:new Date().toISOString(),collections:{}};
-  for(const col of ["journal","renfo","shoes","shoeuse","plan","races","activities","details","settings","rpe"]){const q=await DB.collection(col).get();if(!q.empty){out.collections[col]={};q.docs.forEach(d=>out.collections[col][d.id]=d.data())}}
+  for(const col of ["journal","renfo","shoes","shoeuse","plan","races","activities","details","settings","rpe","rfhist","aicurve"]){const q=await DB.collection(col).get();if(!q.empty){out.collections[col]={};q.docs.forEach(d=>out.collections[col][d.id]=d.data())}}
   const blob=new Blob([JSON.stringify(out)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="foulee-sauvegarde-"+TODAY+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);logEvent("export");
 }
 document.addEventListener("click",async e=>{const t=e.target;let b0;
@@ -3488,7 +3655,7 @@ $("#lgReset").addEventListener("click",async()=>{const em=$("#lg-email").value.t
     DB.collection("activities").onSnapshot(s=>{EXTRA=s.docs.map(d=>Object.assign({src:"strava"},d.data()));soon()},()=>{});
     DB.collection("journal").onSnapshot(s=>{LOG=s.docs.map(d=>d.data());soon()},()=>{});
     DB.collection("rpe").onSnapshot(s=>{RPE={};s.docs.forEach(d=>RPE[d.id]=Object.assign({},d.data()));soon()},()=>{});
-    rfAttach(DB);extAttach(DB);
+    rfAttach(DB);extAttach(DB);rfhAttach(DB);
     DB.doc("races/next").onSnapshot(s=>{NEXT=s.exists?s.data():null;soon()},()=>{});
     try{const s=await DB.doc("private/strava").get();if(s.exists){HOST.strava=s.data();MCP=STRAVA_SHIM}}catch(e){}
     try{const s=await DB.doc("settings/ai").get();if(s.exists)HOST.ai=s.data()}catch(e){}
