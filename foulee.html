@@ -649,6 +649,20 @@ body.lock{overflow:hidden}
 .aibox{margin-top:16px;padding:16px;border-radius:var(--r-s);background:linear-gradient(135deg,var(--accent-soft),var(--sunk))}
 .aifacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;margin-bottom:12px}.aifacts>div{display:flex;flex-direction:column;gap:2px}.aifacts b{font-size:13.5px;font-weight:600}
 .aitext{font-size:14px;line-height:1.55}
+.nubars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.nubar .track{height:8px;margin-top:4px}
+.nugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nuslot{padding:14px;border-radius:var(--r-s);background:var(--sunk);display:flex;flex-direction:column;gap:8px;min-width:0}
+.nuempty{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.nuslot.empty{justify-content:center}
+.nuhd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nucam{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 10px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent-ink);font-weight:600;font-size:14px;cursor:pointer;background:var(--surface)}
+.nucam span{font-size:26px;line-height:1}
+.nuph img{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:block}
+.nurow{display:flex;gap:10px;align-items:center}.nuthumb{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.nuitems{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:13px}.nuitems li{display:flex;justify-content:space-between;gap:8px}
+.nuact{gap:14px;flex-wrap:wrap}
+.nutab input{font-size:13px;padding:4px 6px;border-radius:6px;min-width:44px}.nutab td{padding:3px 4px}.nutab td:first-child input{min-width:110px}
+.nuwater{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:14px;border-radius:var(--r-s);background:linear-gradient(135deg,var(--sky),var(--sunk))}
+@media (max-width:640px){.nubars{grid-template-columns:repeat(2,minmax(0,1fr))}.nugrid{grid-template-columns:minmax(0,1fr)}}
 .more{display:flex;justify-content:center;margin-top:10px}.more:empty{display:none}
 .secsep{padding:14px 2px 0;border-top:.5px solid var(--line);margin-top:6px}
 .wchip.once{box-shadow:inset 0 0 0 1px var(--lift);background:transparent;border-style:dashed}
@@ -815,7 +829,7 @@ body.lock{overflow:hidden}
       <div class="ready"><div class="rs"><span class="big" id="readyScore" style="font-size:56px;line-height:1">–</span><div id="readyState"></div></div><p class="rdesc" id="readyDesc"></p></div><div id="readyParts" style="margin-top:10px"></div></div>
   </div>
   <div class="card">
-    <div class="hd"><h2>Journal quotidien<button class="help" type="button" data-h="journal" aria-label="Comprendre cet indicateur" aria-expanded="false">?</button></h2><span class="pill acc">Cibles 2 800 kcal · 156 g prot.</span></div>
+    <div class="hd"><h2>Journal quotidien<button class="help" type="button" data-h="journal" aria-label="Comprendre cet indicateur" aria-expanded="false">?</button></h2><span class="pill line">Sommeil · forme · douleur</span></div>
     <div id="logSum"></div>
     <form class="log" id="logForm" hidden>
       <label for="f-date">Date<input type="date" id="f-date" required></label>
@@ -823,9 +837,6 @@ body.lock{overflow:hidden}
       <label for="f-sq">Qualité /5<select id="f-sq"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
       <label for="f-hrv">VFC (ms)<input type="number" id="f-hrv" min="10" max="200" placeholder="65"></label>
       <label for="f-rhr">FC repos<input type="number" id="f-rhr" min="30" max="100" placeholder="48"></label>
-      <label for="f-kcal">Calories<input type="number" id="f-kcal" min="0" max="7000" placeholder="2800"></label>
-      <label for="f-prot">Protéines (g)<input type="number" id="f-prot" min="0" max="400" placeholder="156"></label>
-      <label for="f-water">Eau (L)<input type="number" id="f-water" step="0.1" min="0" max="8" placeholder="2.5"></label>
       <label for="f-pain">Douleur /10<input type="number" id="f-pain" min="0" max="10" placeholder="0"></label>
       <label for="f-zone">Zone<input type="text" id="f-zone" placeholder="tibia droit"></label>
       <label for="f-stress">Stress /5<select id="f-stress"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
@@ -834,12 +845,13 @@ body.lock{overflow:hidden}
       <div class="row" style="grid-column:1/-1"><button class="btn" type="submit">Enregistrer la journée</button><button class="btn ghost" type="button" id="logCancel">Annuler</button></div>
     </form>
     <p class="muted small" id="logMsg" style="margin-top:8px" aria-live="polite"></p>
-    <div class="tbl logt" style="margin-top:14px"><table id="logTable"></table></div>
+    <div class="tbl logt" style="margin-top:14px"><table id="logTable"></table></div><div class="more" id="logMore"></div>
     <div class="row" style="margin-top:12px"><button class="btn ghost" type="button" id="copyJson">Copier la sauvegarde JSON</button><button class="btn ghost" type="button" id="showImport">Restaurer un JSON</button><span class="muted small" id="jsonMsg"></span></div>
     <div id="importBox" hidden style="margin-top:10px"><textarea id="importTxt" aria-label="JSON à restaurer" placeholder="Colle ta sauvegarde ici"></textarea><div class="row" style="margin-top:8px"><button class="btn" type="button" id="doImport">Restaurer</button></div></div>
   </div>
   <div class="card"><div class="hd"><h2>Corrélations contexte → performance<button class="help" type="button" data-h="corr" aria-label="Comprendre cet indicateur" aria-expanded="false">?</button></h2><span class="muted small">À partir de 8 jours renseignés</span></div><div id="corr"></div></div>
   <div class="card" id="shoeBox"></div>
+  <div class="card" id="nutriBox"></div>
 </section>
 
 
@@ -1480,14 +1492,16 @@ APP.acts();
 
 /* journal */
 APP.renderLog=function(){
-  const L=LOG.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const LA=LOG.slice().sort((a,b)=>b.date.localeCompare(a.date)),L=LOGT_ALL?LA:LA.slice(0,5);
+  $("#logMore").innerHTML=LA.length>5?`<button class="btn ghost sm" type="button" id="logMoreBtn">${LOGT_ALL?"Voir moins":"Voir plus ("+(LA.length-5)+")"}</button>`:"";
   const cell=(v,u="")=>v==null||v===""?`<span class="muted">–</span>`:v+u;
   $("#logTable").innerHTML=`<thead><tr><th>Date</th><th class="n">Sommeil</th><th class="n">Qual.</th><th class="n">VFC</th><th class="n">FC repos</th><th class="n">Kcal</th><th class="n">Prot.</th><th class="n">Eau</th><th>Douleur</th><th class="n">Stress</th><th class="n">Poids</th><th>Note</th><th></th></tr></thead><tbody>${L.map(e=>{
     const sl=e.sleep!=null?`<span class="pill ${e.sleep<6?"bad":e.sleep<7?"warn":"good"}">${e.sleep} h</span>`:null;
-    const kc=e.kcal?`<span class="pill ${Math.abs(e.kcal-2800)<=250?"good":"warn"}">${e.kcal}</span>`:null;
-    const pr=e.prot?`<span class="pill ${e.prot>=156?"good":"warn"}">${e.prot} g</span>`:null;
+    const nu=typeof dayNutri==="function"?dayNutri(e.date):null,ek=nu&&nu.kcal,ep=nu&&nu.prot,ew=nu&&nu.water;
+    const kc=ek?`<span class="pill ${Math.abs(ek-2800)<=250?"good":"warn"}">${ek}</span>`:null;
+    const pr=ep?`<span class="pill ${ep>=156?"good":"warn"}">${ep} g</span>`:null;
     const pn=e.zone||e.pain!=null?`<span class="pill bad">${e.pain!=null?e.pain+"/10 ":""}${esc(e.zone||"")}</span>`:null;
-    return`<tr><td>${fd(e.date)}</td><td class="n">${cell(sl)}</td><td class="n">${cell(e.sq)}</td><td class="n">${cell(e.hrv," ms")}</td><td class="n">${cell(e.rhr)}</td><td class="n">${cell(kc)}</td><td class="n">${cell(pr)}</td><td class="n">${cell(e.water," L")}</td><td>${cell(pn)}</td><td class="n">${cell(e.stress)}</td><td class="n">${cell(e.weight," kg")}</td><td class="note">${esc(e.note||"")}</td><td><button class="chip" type="button" data-del="${e.date}" aria-label="Supprimer le ${fd(e.date)}">Suppr.</button></td></tr>`}).join("")||`<tr><td colspan="13" class="muted">Aucune journée saisie. Remplis le formulaire ci-dessus pour commencer.</td></tr>`}</tbody>`;
+    return`<tr><td>${fd(e.date)}</td><td class="n">${cell(sl)}</td><td class="n">${cell(e.sq)}</td><td class="n">${cell(e.hrv," ms")}</td><td class="n">${cell(e.rhr)}</td><td class="n">${cell(kc)}</td><td class="n">${cell(pr)}</td><td class="n">${cell(ew!=null?nf(ew,2).replace(/,?0+$/,""):null," L")}</td><td>${cell(pn)}</td><td class="n">${cell(e.stress)}</td><td class="n">${cell(e.weight," kg")}</td><td class="note">${esc(e.note||"")}</td><td><button class="chip" type="button" data-del="${e.date}" aria-label="Supprimer le ${fd(e.date)}">Suppr.</button></td></tr>`}).join("")||`<tr><td colspan="13" class="muted">Aucune journée saisie. Remplis le formulaire ci-dessus pour commencer.</td></tr>`}</tbody>`;
   // disponibilité
   if(typeof renderLogSum==="function")renderLogSum();
   const e=LOG.find(x=>x.date===TODAY)||{};const parts=[];let s=60+clamp(TSB[last]*1.2,-30,20);parts.push(["Fraîcheur (TSB "+nf(TSB[last],0)+")",Math.round(s-60)]);
@@ -1561,7 +1575,7 @@ APP.coach=function(){
 APP.coach();
 APP.lastDs=lastAct.ds;
 if(/^#s-/.test(location.hash))APP.detail(location.hash.slice(3));
-APP.ctx={A,RUNS,last,TSB,cadAvg,P,EST,avg8};APP.classify=classify;if(typeof renderRenfo==="function")renderRenfo();if(typeof renderShoes==="function"){renderShoes();renderPlan()}if(typeof renderIns==="function")renderIns();
+APP.ctx={A,RUNS,last,TSB,cadAvg,P,EST,avg8};APP.classify=classify;if(typeof renderRenfo==="function")renderRenfo();if(typeof renderShoes==="function"){renderShoes();renderPlan()}if(typeof renderNutri==="function"&&!(typeof NU!=="undefined"&&NU.edit))renderNutri();if(typeof renderIns==="function")renderIns();
 }
 
 /* ---------- interactions (posées une fois) ---------- */
@@ -1576,22 +1590,23 @@ $("#qs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b
 
 /* journal */
 $("#f-date").value=TODAY;
-var LOG_OPEN=false;
+var LOG_OPEN=false,LOGT_ALL=false;
+document.addEventListener("click",e=>{if(e.target.closest("#logMoreBtn")){LOGT_ALL=!LOGT_ALL;render()}});
 var DIAG_ALL=false,AL_ALL=false;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-more]");if(!b)return;if(b.dataset.more==="diag")DIAG_ALL=!DIAG_ALL;else AL_ALL=!AL_ALL;render()});
 function renderLogSum(){const el=$("#logSum");if(!el)return;const t=LOG.find(x=>x.date===TODAY);
-  const bits=t?[t.sleep!=null?`sommeil ${nf(+t.sleep,t.sleep%1?2:0).replace(/,?0+$/,"")} h`:"",t.rhr?`FC repos ${t.rhr}`:"",t.kcal?`${t.kcal} kcal`:"",t.prot?`${t.prot} g prot.`:"",t.pain!=null||t.zone?`douleur ${t.pain??"–"}/10${t.zone?" "+esc(t.zone):""}`:""].filter(Boolean):[];
+  const bits=t?[t.sleep!=null?`sommeil ${nf(+t.sleep,t.sleep%1?2:0).replace(/,?0+$/,"")} h`:"",t.rhr?`FC repos ${t.rhr}`:"",t.pain!=null||t.zone?`douleur ${t.pain??"–"}/10${t.zone?" "+esc(t.zone):""}`:""].filter(Boolean):[];
   el.hidden=LOG_OPEN;
   el.innerHTML=`<div class="jsum"><span class="ok${t?"":" no"}">${t?"✓":"!"}</span><div class="jt"><b>${t?"Journal du jour enregistré":"Journal du jour pas encore rempli"}</b><span class="muted small">${t?(bits.join(" · ")||"Journée enregistrée"):"Sommeil, FC au réveil, alimentation, douleur : 1 minute qui alimente tes analyses."}</span></div><button class="btn${t?" ghost":""} sm" type="button" id="logOpen">${t?"Modifier aujourd'hui":"Remplir le journal"}</button><button class="btn ghost sm" type="button" id="logOther">Autre jour</button></div>`}
 function openLog(ds){LOG_OPEN=true;$("#logForm").hidden=false;$("#logSum").hidden=true;$("#f-date").value=ds||TODAY;fillLog();$("#f-sleep").focus()}
-function fillLog(){const e=LOG.find(x=>x.date===$("#f-date").value)||{};const m={"f-sleep":"sleep","f-sq":"sq","f-hrv":"hrv","f-rhr":"rhr","f-kcal":"kcal","f-prot":"prot","f-water":"water","f-pain":"pain","f-zone":"zone","f-stress":"stress","f-weight":"weight","f-note":"note"};Object.entries(m).forEach(([id,k])=>$("#"+id).value=e[k]??"")}
+function fillLog(){const e=LOG.find(x=>x.date===$("#f-date").value)||{};const m={"f-sleep":"sleep","f-sq":"sq","f-hrv":"hrv","f-rhr":"rhr","f-pain":"pain","f-zone":"zone","f-stress":"stress","f-weight":"weight","f-note":"note"};Object.entries(m).forEach(([id,k])=>$("#"+id).value=e[k]??"")}
 document.addEventListener("click",e=>{if(e.target.closest("#logOpen")){openLog(TODAY);return}
   if(e.target.closest("#logOther")){const d=new Date(utc(TODAY)+864e5).toISOString().slice(0,10);openLog(LOG.some(x=>x.date===TODAY)?d:TODAY);$("#f-date").focus();return}
   if(e.target.closest("#logCancel")){LOG_OPEN=false;$("#logForm").hidden=true;renderLogSum()}});
 $("#f-date").addEventListener("change",fillLog);
-const FIELDS=["f-sleep","f-sq","f-hrv","f-rhr","f-kcal","f-prot","f-water","f-pain","f-zone","f-stress","f-weight","f-note"];
+const FIELDS=["f-sleep","f-sq","f-hrv","f-rhr","f-pain","f-zone","f-stress","f-weight","f-note"];
 $("#logForm").addEventListener("submit",async e=>{e.preventDefault();const g=id=>{const v=$("#"+id).value.trim();return v===""?null:isNaN(v)?v:+v};
-  const en={date:$("#f-date").value,sleep:g("f-sleep"),sq:g("f-sq"),hrv:g("f-hrv"),rhr:g("f-rhr"),kcal:g("f-kcal"),prot:g("f-prot"),water:g("f-water"),pain:g("f-pain"),zone:g("f-zone"),stress:g("f-stress"),weight:g("f-weight"),note:g("f-note")};
+  const en={date:$("#f-date").value,sleep:g("f-sleep"),sq:g("f-sq"),hrv:g("f-hrv"),rhr:g("f-rhr"),kcal:(LOG.find(x=>x.date===$("#f-date").value)||{}).kcal??null,prot:(LOG.find(x=>x.date===$("#f-date").value)||{}).prot??null,water:(LOG.find(x=>x.date===$("#f-date").value)||{}).water??null,pain:g("f-pain"),zone:g("f-zone"),stress:g("f-stress"),weight:g("f-weight"),note:g("f-note")};
   LOG=LOG.filter(x=>x.date!==en.date).concat(en);
   try{if(DB)await DB.doc("journal/"+en.date).set(en);else lsSet("foulee.journal.v1",LOG);$("#logMsg").textContent="Journée du "+fd(en.date)+" enregistrée"+(DB?".":" sur cet appareil.");FIELDS.forEach(id=>$("#"+id).value="");LOG_OPEN=false;$("#logForm").hidden=true}catch(err){$("#logMsg").textContent="Enregistrement refusé ("+(err.code||"erreur")+"). Ta saisie est conservée dans le formulaire."}
   render()});
@@ -2888,8 +2903,8 @@ function computeInsights(){
         act:d>=5?["Remplace la séance dure du jour par un footing léger ou du repos.","Si la hausse dure plus de 3 jours, ou s'accompagne de fièvre, ne t'entraîne pas."]:["Rien à changer."]})}}
 
   /* 11. nutrition */
-  {const nu=LOG.filter(e=>e.kcal>0||e.prot>0).filter(e=>di(e.date)>last-30);
-    if(nu.length<7)lock("food","Manges-tu assez pour ta charge ?",7,nu.length,"jours d'alimentation notés sur 30 jours","Note calories et protéines dans le journal, même approximativement.");
+  {const nu=[...new Set(LOG.map(e=>e.date).concat(Object.keys(MEALS)))].filter(d=>di(d)>last-30).map(d=>dayNutri(d)).filter(n=>n&&(n.kcal>0||n.prot>0));
+    if(nu.length<7)lock("food","Manges-tu assez pour ta charge ?",7,nu.length,"jours d'alimentation notés sur 30 jours","Prends tes repas en photo dans le widget Nutrition (onglet Contexte).");
     else{const k=nu.filter(e=>e.kcal>0).map(e=>e.kcal),p=nu.filter(e=>e.prot>0).map(e=>e.prot);const mk=k.length?mean(k):null,mp=p.length?mean(p):null;
       const low=(mk&&mk<2800*0.85)||(mp&&mp<156*0.85);
       add({id:"food",title:"Apport énergétique",level:low?"warn":"good",conf:nu.length>=14?"Solide":"Indice",
@@ -2905,7 +2920,7 @@ const INS_DATA=()=>{const c=APP.ctx;if(!c)return[];const{RUNS,last}=c;const r60=
   return[["Ressenti noté",r60.filter(r=>RPE[r.slug]&&RPE[r.slug].rpe).length,r60.length,"séances de course","Fiche de chaque séance"],
     ["Sommeil",days.filter(d=>(jr(d)||{}).sleep!=null).length,60,"jours","Journal (Contexte)"],
     ["FC de repos",days.filter(d=>(jr(d)||{}).rhr>0).length,60,"jours","Journal (Contexte)"],
-    ["Alimentation",days.filter(d=>{const e=jr(d)||{};return e.kcal>0||e.prot>0}).length,60,"jours","Journal (Contexte)"],
+    ["Alimentation",days.filter(d=>{const n=dayNutri(d);return n&&(n.kcal>0||n.prot>0)}).length,60,"jours","Nutrition (Contexte)"],
     ["Détail Strava",long.filter(r=>DETAILS[r.slug]).length,long.length,"sorties de 40 min et plus","Bouton dans la fiche séance"]]};
 function insText(x){return`${x.title} [${x.conf}] : ${x.claim} Données : ${x.ev.map(e=>e[0]+" "+e[1]).join(" ; ")}.`}
 function insSummary(){const L=(INS_LAST.length?INS_LAST:computeInsights()).filter(x=>!x.locked);return L.length?L.map(insText).join("\n"):"aucun enseignement calculé"}
@@ -2935,6 +2950,7 @@ document.addEventListener("click",async e=>{let b;
     try{out.textContent=await aiAsk("Fais-moi le point de mes enseignements : ce qui va bien, les 2 priorités à changer, et pourquoi. 10 phrases maximum, sans liste à rallonge.")}catch(err){out.textContent=err.message}b.disabled=false}
 });
 const INS_HELP={
+nutri:["Nutrition",`<p>Prends chaque repas en photo : l'IA (Mistral, via ton Worker Cloudflare) reconnaît les aliments, estime les quantités puis calcule calories, glucides, protéines et lipides. Une précision écrite (« 200 g de pâtes ») améliore beaucoup le résultat.</p><p><b>Fiabilité</b> : une estimation sur photo se trompe souvent de 20 à 30 %, surtout sur l'huile, le beurre, les sauces et ce qui est caché sous autre chose. Corrige avec « Modifier » : changer les grammes recalcule le reste.</p><p><b>Repères</b> : 2 800 kcal et 156 g de protéines par jour (tes cibles), environ 8 verres d'eau, plus les jours chauds ou de longue sortie. Les jours de grosse charge, ce sont surtout les glucides qui doivent monter.</p><p>Les photos sont réduites et gardées dans ta base Firebase avec le reste de tes données.</p>`],
 saicurve:["Analyse IA de la courbe",`<p>L'IA lit la courbe de la séance (fréquence cardiaque, allure et altitude, un point toutes les 20 à 60 s) et les mesures calculées par l'appli, puis commente deux choses :</p><p><b>L'échauffement</b> : si ta FC monte progressivement ou d'un coup, et si tu pars plus vite que le reste de la séance. Une montée trop brutale fatigue tôt et fausse la suite.</p><p><b>La dérive cardiaque</b> : si ton cœur bat de plus en plus vite à allure égale. Elle tient compte du relief, puisqu'une montée fait normalement grimper la FC.</p><p>L'analyse est faite une fois par séance puis conservée. « Relancer » en demande une nouvelle. C'est un avis automatique : il peut se tromper, surtout si le capteur cardio a décroché.</p>`],
 rbody:["Le corps en course",`<p>Un coureur modélisé en 3D qui reproduit un cycle de foulée complet : attaque du pied, amorti, poussée, envol, retour de la jambe.</p><p><b>Les couleurs</b> : plus un muscle est rouge, plus il travaille à cet instant. Les courbes d'activation reprennent les grandes tendances des mesures électromyographiques (EMG) publiées sur la course à allure modérée. Ce sont des profils moyens : selon ta vitesse, ta pose de pied et ta fatigue, les intensités changent, mais l'ordre et les moments restent les mêmes.</p><p><b>Utilisation</b> : touche un muscle pour voir son rôle et sa courbe d'activation sur la foulée (zone grisée = appui). « Ralenti » et la barre de défilement permettent de décomposer le mouvement. En mode « Libre », fais glisser pour tourner autour du coureur.</p><p>Le bouton « Voir les exercices » filtre la bibliothèque sur ce muscle.</p>`],
 wx:["Météo du jour",`<p>Les conditions actuelles et les prochaines heures à l'endroit choisi. Les données viennent des modèles de Météo-France (AROME, maille de 1,5 à 2,5 km, recalculé chaque heure, et ARPEGE au-delà), servis gratuitement par Open-Meteo.</p><p>La carte se met à jour seule toutes les 10 minutes quand l'appli est ouverte, et dès que tu y reviens. Le bouton ↻ force une mise à jour.</p><p><b>Meilleur créneau</b> : l'heure de jour, d'ici ce soir, où la température ressentie est la plus proche de 12 °C, sans pluie et avec le moins de vent. C'est la plage où l'on court le plus vite pour le même effort.</p><p>Le lieu reste enregistré sur cet appareil uniquement.</p>`],
@@ -3331,6 +3347,83 @@ async function aiCurveRun(a,D){if(AICL[a.slug]==="busy")return;const st=curveSta
   if(APP.curDetail&&APP.curDetail.a.slug===a.slug)aiCurveRender(a,DETAILS[a.slug]||D)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-aicurve]");if(!b||!APP.curDetail)return;const a=APP.curDetail.a,D=DETAILS[a.slug];if(!D)return;if(b.dataset.force){delete AIC[a.slug];delete AICL[a.slug]}aiCurveRun(a,D)});
 
+/* ---------- nutrition : repas en photo, analyse IA ---------- */
+let MEALS=lsGet("foulee.meals.v1",{});
+const NU_SLOTS=[["breakfast","Petit-déjeuner"],["lunch","Déjeuner"],["snack","Collation"],["dinner","Dîner"]];
+const NU_T={kcal:2800,prot:156,water:8};
+var NU={day:null,pend:{},busy:{},err:{},edit:null};
+function nuDay(){return NU.day||TODAY}
+function mealsAttach(db){db.collection("meals").onSnapshot(s=>{MEALS={};s.docs.forEach(d=>MEALS[d.id]=JSON.parse(JSON.stringify(d.data())));if(NU.edit&&NU.draft&&MEALS[nuDay()]&&MEALS[nuDay()].meals)MEALS[nuDay()].meals[NU.edit]=NU.draft;renderNutri();soonRender()},()=>{})}
+let nuRT=null;function soonRender(){clearTimeout(nuRT);nuRT=setTimeout(()=>{if(typeof render==="function")render()},300)}
+async function nuSave(ds,o){MEALS[ds]=o;if(DB)await DB.doc("meals/"+ds).set(o);else lsSet("foulee.meals.v1",MEALS)}
+const nuSum=(m,k)=>sum((m.items||[]).map(i=>+i[k]||0));
+function dayNutri(ds){const d=MEALS[ds],j=(LOG||[]).find(e=>e.date===ds)||{};
+  if(d&&(Object.keys(d.meals||{}).length||d.water!=null)){const ms=Object.values(d.meals||{});const t=k=>Math.round(sum(ms.map(m=>nuSum(m,k))));
+    return{kcal:ms.length?t("kcal"):null,prot:ms.length?t("prot"):null,carbs:ms.length?t("carbs"):null,fat:ms.length?t("fat"):null,water:d.water!=null?d.water*.25:null,n:ms.length,src:"meals"}}
+  if(j.kcal||j.prot||j.water)return{kcal:j.kcal||null,prot:j.prot||null,carbs:null,fat:null,water:j.water||null,n:0,src:"journal"};return null}
+function imgShrink(file,max,q){return new Promise((res,rej)=>{if(!file||!/^image\//.test(file.type))return rej(new Error("Ce fichier n'est pas une image."));const u=URL.createObjectURL(file);const im=new Image();
+  im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",q))};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Image illisible (format HEIC ?). Réessaie avec l'appareil photo de l'appli."))};im.src=u})}
+function nuParse(t){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)throw new Error("Réponse de l'IA illisible, réessaie.");const j=JSON.parse(t.slice(a,b+1).replace(/,\s*([}\]])/g,"$1"));
+  const items=(j.aliments||j.items||[]).map(x=>({name:String(x.nom||x.name||"Aliment"),g:Math.round(+x.quantite_g||+x.g||0),kcal:Math.round(+x.kcal||0),carbs:Math.round(+x.glucides_g||+x.carbs||0),prot:Math.round(+x.proteines_g||+x.prot||0),fat:Math.round(+x.lipides_g||+x.fat||0)})).filter(x=>x.name);
+  if(!items.length)throw new Error("L'IA n'a reconnu aucun aliment. Ajoute une précision ou reprends la photo.");
+  return{dish:String(j.plat||j.dish||"Repas"),conf:String(j.confiance||"moyenne"),note:String(j.remarque||""),items}}
+const NU_SYS="Tu es un diététicien du sport. On te montre la photo d'un repas (et éventuellement une précision écrite). Identifie chaque aliment visible, estime sa quantité en grammes d'après la taille de l'assiette et des couverts, puis ses calories, glucides, protéines et lipides. Si une précision écrite contredit la photo, la précision l'emporte. Réponds UNIQUEMENT avec un objet JSON, sans texte autour, de la forme : {\"plat\":\"nom court du repas\",\"aliments\":[{\"nom\":\"riz blanc cuit\",\"quantite_g\":180,\"kcal\":234,\"glucides_g\":51,\"proteines_g\":5,\"lipides_g\":1}],\"confiance\":\"faible|moyenne|bonne\",\"remarque\":\"une phrase utile pour un coureur, en français\"}. Valeurs pour la portion visible, nombres sans unité.";
+async function nuAnalyze(slot){const ds=nuDay(),p=NU.pend[slot];if(!p)return;
+  if(aiMode()!=="cf"){NU.err[slot]="L'analyse des photos demande l'IA Mistral (Réglages › Intelligence artificielle).";renderNutri();return}
+  NU.busy[slot]=true;NU.err[slot]=null;renderNutri();
+  try{const hint=p.hint?`Précision du coureur : ${p.hint}`:"Pas de précision écrite.";
+    const j=await worker("/ai",{provider:"cf",model:"@cf/mistralai/mistral-small-3.1-24b-instruct",system:NU_SYS,prompt:`Repas : ${NU_SLOTS.find(s=>s[0]===slot)[1]}. ${hint}`,image:p.img});
+    const r=nuParse(j.text||"");const d=Object.assign({date:ds,meals:{}},MEALS[ds]||{});d.meals=Object.assign({},d.meals);
+    d.meals[slot]={photo:p.thumb,dish:r.dish,conf:r.conf,note:r.note,hint:p.hint||"",items:r.items,at:new Date().toISOString()};
+    await nuSave(ds,d);delete NU.pend[slot]}
+  catch(e){NU.err[slot]=e.message||"Analyse impossible."}
+  NU.busy[slot]=false;renderNutri()}
+function nuBar(v,t,u,lab){const p=v!=null&&t?Math.min(1.25,v/t):0;const ok=v!=null&&t&&v>=t*.9&&v<=t*1.15;
+  return`<div class="nubar"><div class="row" style="justify-content:space-between"><span class="lab">${lab}</span><span class="num small"><b>${v!=null?nf(v,0):"–"}</b>${t?` / ${nf(t,0)}`:""} ${u}</span></div><div class="track"><span style="width:${Math.min(100,p*100)}%;background:${v==null?"var(--muted)":ok?"var(--good)":p>1.15?"var(--warn)":"var(--accent)"}"></span></div></div>`}
+function renderNutri(){
+  const box=$("#nutriBox");if(!box)return;const ds=nuDay(),d=MEALS[ds]||{},meals=d.meals||{},tot=dayNutri(ds)||{};const isToday=ds===TODAY;
+  const slot=([k,lab])=>{const m=meals[k],p=NU.pend[k],busy=NU.busy[k],err=NU.err[k],ed=NU.edit===k;
+    if(p||busy)return`<div class="nuslot"><div class="nuhd"><b>${lab}</b></div><div class="nuph"><img src="${p?p.thumb:""}" alt="Photo du repas"></div>
+      ${busy?`<p class="small"><span class="sync spin"></span> L'IA analyse ton assiette…</p>`:`<label class="small muted" style="display:flex;flex-direction:column;gap:4px">Précision (facultatif)<input data-nuhint="${k}" value="${esc(p.hint||"")}" placeholder="ex. 200 g de pâtes, sauce au beurre"></label>
+      ${err?`<p class="small" style="color:var(--bad);margin-top:6px">${esc(err)}</p>`:""}<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm acc" type="button" data-nugo="${k}">Analyser</button><button class="btn ghost sm" type="button" data-nucancel="${k}">Annuler</button></div>`}</div>`;
+    if(!m)return`<div class="nuslot empty"><div class="nuempty"><b>${lab}</b><div class="row" style="gap:6px"><label class="btn sm acc">📷 Photo<input type="file" accept="image/*" capture="environment" data-nuphoto="${k}" hidden></label><label class="btn ghost sm">Galerie<input type="file" accept="image/*" data-nuphoto="${k}" hidden></label></div></div>${err?`<p class="small" style="color:var(--bad)">${esc(err)}</p>`:""}</div>`;
+    const T=x=>Math.round(nuSum(m,x));
+    return`<div class="nuslot"><div class="nuhd"><b>${lab}</b><span class="pill ${m.conf==="bonne"?"good":m.conf==="faible"?"warn":"line"}" title="Confiance de l'estimation">${esc(m.conf||"")}</span></div>
+      <div class="nurow">${m.photo?`<img class="nuthumb" src="${m.photo}" alt="">`:""}<div style="min-width:0"><b class="small">${esc(m.dish||"Repas")}</b><div class="num small">${T("kcal")} kcal · G ${T("carbs")} g · P ${T("prot")} g · L ${T("fat")} g</div></div></div>
+      ${ed?`<div class="tbl"><table class="nutab"><thead><tr><th>Aliment</th><th class="n">g</th><th class="n">kcal</th><th class="n">G</th><th class="n">P</th><th class="n">L</th><th></th></tr></thead><tbody>${m.items.map((it,i)=>`<tr><td><input data-nuf="name" data-i="${i}" value="${esc(it.name)}"></td>${["g","kcal","carbs","prot","fat"].map(f=>`<td class="n"><input data-nuf="${f}" data-i="${i}" inputmode="numeric" value="${it[f]}"></td>`).join("")}<td><button class="chip" type="button" data-nudelit="${i}" aria-label="Retirer">✕</button></td></tr>`).join("")}</tbody></table></div>
+        <p class="muted small">Changer les grammes recalcule les calories et macros à proportion.</p><div class="row" style="gap:8px;margin-top:6px"><button class="btn ghost sm" type="button" data-nuadd="1">+ Aliment</button><button class="btn ghost sm" type="button" data-nuabort="${k}">Annuler</button><button class="btn sm" type="button" data-nusave="${k}">Enregistrer</button></div>`
+      :`<ul class="nuitems">${m.items.map(it=>`<li><span>${esc(it.name)}</span><span class="muted num">${it.g?it.g+" g · ":""}${it.kcal} kcal</span></li>`).join("")}</ul>${m.note?`<p class="small muted">${esc(m.note)}</p>`:""}`}
+      ${ed?"":`<div class="row nuact"><button class="lnkbtn" type="button" data-nuedit="${k}">Modifier</button><label class="lnkbtn">Refaire la photo<input type="file" accept="image/*" capture="environment" data-nuphoto="${k}" hidden></label><button class="lnkbtn" type="button" data-nudel="${k}">${NU.del===k?"Confirmer la suppression":"Supprimer"}</button></div>`}</div>`};
+  const w=d.water;
+  box.innerHTML=`<div class="hd"><h2>Nutrition${HB("nutri")}</h2><div class="row" style="gap:6px"><button class="chip" type="button" data-nuday="-1" aria-label="Jour précédent">‹</button><span class="small"><b>${isToday?"Aujourd'hui":fdY(ds)}</b></span><button class="chip" type="button" data-nuday="1" aria-label="Jour suivant"${isToday?" disabled":""}>›</button></div></div>
+  <div class="nubars">${nuBar(tot.kcal,NU_T.kcal,"kcal","Calories")}${nuBar(tot.prot,NU_T.prot,"g","Protéines")}${nuBar(tot.carbs,null,"g","Glucides")}${nuBar(w!=null?w:null,NU_T.water,"verres","Eau")}</div>
+  <div class="nugrid">${NU_SLOTS.map(slot).join("")}</div>
+  <div class="nuwater"><div><b>Combien de verres d'eau as-tu bus ${isToday?"aujourd'hui":"ce jour-là"} ?</b><div class="muted small">1 verre ≈ 25 cl${w!=null?` · ${nf(w*.25,2).replace(/,?0+$/,"")} L`:""}</div></div><div class="row" style="gap:8px"><button class="btn ghost sm" type="button" data-nuw="-1" aria-label="Un verre de moins">−</button><b class="num" style="font-size:22px;min-width:2ch;text-align:center">${w??0}</b><button class="btn sm" type="button" data-nuw="1" aria-label="Un verre de plus">+</button></div></div>
+  ${aiMode()!=="cf"?`<p class="small muted" style="margin-top:8px">Pour l'analyse des photos, active « Mistral » dans Réglages › Intelligence artificielle.</p>`:""}
+  <p class="muted small" style="margin-top:8px">Estimations faites par l'IA à partir de la photo : comptez ±20 à 30 % d'écart, surtout sur les sauces, l'huile et les quantités cachées. Corrige avec « Modifier » si besoin.</p>`;
+}
+(function nuEvents(){const root=$("#v-contexte");
+  root.addEventListener("change",async e=>{const i=e.target.closest("[data-nuphoto]");if(!i||!i.files[0])return;const k=i.dataset.nuphoto;NU.err[k]=null;
+    try{const f=i.files[0];const [img,thumb]=await Promise.all([imgShrink(f,896,.72),imgShrink(f,320,.62)]);NU.pend[k]={img,thumb,hint:""};NU.edit=null;renderNutri()}catch(err){NU.err[k]=err.message;renderNutri()}});
+  root.addEventListener("input",e=>{const t=e.target;if(t.dataset.nuhint&&NU.pend[t.dataset.nuhint]){NU.pend[t.dataset.nuhint].hint=t.value;return}
+    if(t.dataset.nuf&&NU.edit){const m=NU.draft;const it=m.items[+t.dataset.i];if(!it)return;const f=t.dataset.nuf;
+      if(f==="name"){it.name=t.value;return}const v=+t.value||0;
+      if(f==="g"&&it.g>0){const r=v/it.g;["kcal","carbs","prot","fat"].forEach(x=>{it[x]=Math.round(it[x]*r);const inp=root.querySelector(`[data-nuf="${x}"][data-i="${t.dataset.i}"]`);if(inp)inp.value=it[x]})}it[f]=v}});
+  root.addEventListener("click",async e=>{const t=e.target;let b;const ds=nuDay();
+    if(b=t.closest("[data-nuday]")){const i=di(nuDay())+(+b.dataset.nuday);if(i>di(TODAY))return;NU.day=dsOf(i);NU.pend={};NU.edit=null;NU.err={};renderNutri();return}
+    if(b=t.closest("[data-nugo]")){nuAnalyze(b.dataset.nugo);return}
+    if(b=t.closest("[data-nucancel]")){delete NU.pend[b.dataset.nucancel];renderNutri();return}
+    if(b=t.closest("[data-nuedit]")){NU.edit=b.dataset.nuedit;NU.orig=MEALS[ds].meals[NU.edit];NU.draft=JSON.parse(JSON.stringify(NU.orig));MEALS[ds].meals[NU.edit]=NU.draft;renderNutri();return}
+    if(b=t.closest("[data-nuabort]")){MEALS[ds].meals[b.dataset.nuabort]=NU.orig;NU.edit=null;NU.draft=null;renderNutri();return}
+    if(b=t.closest("[data-nudelit]")){NU.draft.items.splice(+b.dataset.nudelit,1);renderNutri();return}
+    if(t.closest("[data-nuadd]")){NU.draft.items.push({name:"Aliment",g:0,kcal:0,carbs:0,prot:0,fat:0});renderNutri();return}
+    if(b=t.closest("[data-nusave]")){const d=Object.assign({},MEALS[ds]);d.meals=Object.assign({},d.meals);d.meals[b.dataset.nusave]=Object.assign({},NU.draft,{edited:new Date().toISOString()});NU.edit=null;NU.draft=null;await nuSave(ds,d);renderNutri();return}
+    if(b=t.closest("[data-nudel]")){const k=b.dataset.nudel;if(NU.del!==k){NU.del=k;renderNutri();return}NU.del=null;const d=Object.assign({},MEALS[ds]);d.meals=Object.assign({},d.meals);delete d.meals[k];await nuSave(ds,d);renderNutri();return}
+    if(b=t.closest("[data-nuw]")){const d=Object.assign({date:ds,meals:{}},MEALS[ds]||{});d.water=Math.max(0,Math.min(30,(d.water||0)+(+b.dataset.nuw)));await nuSave(ds,d);renderNutri();return}
+  });
+})();
+
 /* ---------- navigation mobile, coach en bulle ---------- */
 function sheetClose(){const sh=$("#moreSheet");if(!sh)return;sh.classList.remove("open");sh.setAttribute("aria-hidden","true");if(!document.body.classList.contains("coach-open"))$("#scrim").classList.remove("on")}
 function sheetOpen(){$("#moreSheet").classList.add("open");$("#moreSheet").setAttribute("aria-hidden","false");$("#scrim").classList.add("on")}
@@ -3612,7 +3705,7 @@ async function importBackup(file){
 }
 async function exportAll(){
   const out={app:"Foulée",version:1,exported:new Date().toISOString(),collections:{}};
-  for(const col of ["journal","renfo","shoes","shoeuse","plan","races","activities","details","settings","rpe","rfhist","aicurve"]){const q=await DB.collection(col).get();if(!q.empty){out.collections[col]={};q.docs.forEach(d=>out.collections[col][d.id]=d.data())}}
+  for(const col of ["journal","renfo","shoes","shoeuse","plan","races","activities","details","settings","rpe","rfhist","aicurve","meals"]){const q=await DB.collection(col).get();if(!q.empty){out.collections[col]={};q.docs.forEach(d=>out.collections[col][d.id]=d.data())}}
   const blob=new Blob([JSON.stringify(out)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="foulee-sauvegarde-"+TODAY+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);logEvent("export");
 }
 document.addEventListener("click",async e=>{const t=e.target;let b0;
@@ -3655,7 +3748,7 @@ $("#lgReset").addEventListener("click",async()=>{const em=$("#lg-email").value.t
     DB.collection("activities").onSnapshot(s=>{EXTRA=s.docs.map(d=>Object.assign({src:"strava"},d.data()));soon()},()=>{});
     DB.collection("journal").onSnapshot(s=>{LOG=s.docs.map(d=>d.data());soon()},()=>{});
     DB.collection("rpe").onSnapshot(s=>{RPE={};s.docs.forEach(d=>RPE[d.id]=Object.assign({},d.data()));soon()},()=>{});
-    rfAttach(DB);extAttach(DB);rfhAttach(DB);
+    rfAttach(DB);extAttach(DB);rfhAttach(DB);mealsAttach(DB);
     DB.doc("races/next").onSnapshot(s=>{NEXT=s.exists?s.data():null;soon()},()=>{});
     try{const s=await DB.doc("private/strava").get();if(s.exists){HOST.strava=s.data();MCP=STRAVA_SHIM}}catch(e){}
     try{const s=await DB.doc("settings/ai").get();if(s.exists)HOST.ai=s.data()}catch(e){}
